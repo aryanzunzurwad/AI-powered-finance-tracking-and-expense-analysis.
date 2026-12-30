@@ -1,0 +1,39 @@
+cat > .gitignore <<'EOF'
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE settings
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+EOF
+data/raw/transactions.xlsx
+data/raw/transactions.xlsx
+
+# Private dataset
+data/raw/transactions.xlsx
+reports/*.csv
+
+# Local workspace and backup files
+app/*.code-workspace
+src/training/*_backup.py

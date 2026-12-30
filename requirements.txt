@@ -1,0 +1,12 @@
+
+pandas
+numpy
+openpyxl
+scikit-learn
+streamlit
+matplotlib
+seaborn
+plotly
+joblib
+pytest
+
