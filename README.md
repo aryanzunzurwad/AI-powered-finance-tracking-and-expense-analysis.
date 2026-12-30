@@ -1,33 +1,40 @@
-# AI-Powered Personal Finance Advisor
+# Personal Finance Advisor
 
-An end-to-end Python application that analyzes financial transactions, identifies spending patterns, detects recurring payments, and predicts transaction categories using Machine Learning.
+A Python project that I built to understand financial transactions, track expenses, and get useful insights from spending data. I also added a machine learning model that predicts transaction categories based on their descriptions.
 
-## Project Overview
+## What This Project Does
 
-The AI-Powered Personal Finance Advisor combines transaction classification and financial analytics in an interactive Streamlit dashboard.
+I built this project to explore how Python and machine learning can be used for personal finance analysis.
 
-It helps users understand their spending behavior through expense analysis, recurring payment monitoring, monthly trends, and automated transaction category prediction.
+The application has a Streamlit dashboard where users can:
 
-## Key Features
+- View total income, expenses, and net cash flow.
+- Check where most of their money is being spent.
+- Find transactions that may be recurring payments.
+- Track monthly spending trends.
+- Check possible gaps in recurring payments.
+- Predict transaction categories using a trained ML model.
 
-- **Financial Overview:** Summarizes total income, expenses, and net cash flow based on classified transactions.
-- **Expense Analysis:** Analyzes spending across different categories and identifies large expenses.
-- **Recurring Payment Detection:** Identifies potentially recurring payments using transaction frequency and amount consistency.
-- **Payment Health Monitoring:** Highlights gaps in recorded recurring payment transactions.
-- **Monthly Expense Trends:** Tracks monthly spending and month-over-month changes.
-- **AI Transaction Prediction:** Predicts transaction categories from descriptions using TF-IDF and Multinomial Naive Bayes.
+I also added a category audit feature to find merchants whose transactions have been assigned to different categories.
 
 ## Machine Learning
 
-The transaction classification model uses:
+For transaction category prediction, I used:
 
-- TF-IDF Vectorization for converting transaction descriptions into numerical features.
-- Multinomial Naive Bayes for predicting transaction categories.
-- Train-test split for model evaluation.
+- TF-IDF to convert transaction descriptions into numerical features.
+- Multinomial Naive Bayes to predict the category.
 
-**Model Accuracy:** 91.98% on the held-out test dataset.
+**Model Results:**
 
-## Technology Stack
+| Metric | Score |
+|---|---:|
+| Accuracy | 91.98% |
+| Macro F1 | 75.61% |
+| Weighted F1 | 90.52% |
+
+The model was trained on 806 transactions, using 644 records for training and 162 for testing.
+
+## Tools & Libraries
 
 - Python
 - Pandas
@@ -37,76 +44,53 @@ The transaction classification model uses:
 - Matplotlib
 - Plotly
 - Pytest
-- Pickle
 
 ## Project Structure
 
 ```text
-personal-finance-advisor/
-│
 ├── app/
 │   └── app.py
-│
-├── data/
-│   └── raw/
-│       └── transactions.xlsx
-│
 ├── models/
 │   ├── finance_model.pkl
 │   └── vectorizer.pkl
-│
 ├── src/
 │   ├── data/
-│   │   ├── load_data.py
-│   │   ├── data_summary.py
-│   │   └── transaction_classifier.py
-│   │
 │   ├── features/
-│   │   └── expense_analysis.py
-│   │
 │   ├── prediction/
-│   │   └── predict.py
-│   │
 │   └── training/
-│       └── train_model.py
-│
 ├── tests/
-│   └── test_expense_analysis.py
-│
 ├── requirements.txt
 └── README.md
 ```
 
-## Installation and Setup
+## How to Run
 
 **1. Clone the repository**
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
-cd personal-finance-advisor_proj
+cd AI-powered-finance-tracking-and-expense-analysis
 ```
 
-**2. Install dependencies**
+**2. Install the required libraries**
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-**3. Run the Streamlit application**
+**3. Start the dashboard**
 
 ```bash
-streamlit run app/app.py
+python3 -m streamlit run app/app.py
 ```
 
-## Train the Machine Learning Model
+## Train the Model
 
-To retrain the transaction classification model:
+If you want to train the model again, run:
 
 ```bash
 python3 -m src.training.train_model
 ```
-
-The trained model and vectorizer are saved inside the `models/` directory.
 
 ## Run Tests
 
@@ -116,18 +100,16 @@ python3 -m pytest -v
 
 ## Dataset
 
-The project uses a transaction dataset containing transaction dates, descriptions, amounts, transaction types, categories, and account names.
+I used a dataset containing 806 financial transaction records. It includes transaction dates, descriptions, amounts, types, and categories.
 
-The dataset contains 806 transaction records and is used for developing and evaluating the analytics and classification features.
+The original Excel dataset is not included in this repository.
 
-## Important Notes
+## A Few Things to Keep in Mind
 
-- Recurring payment detection is based on historical transaction patterns. A detected gap does not necessarily mean a bill was missed.
-- Net cash flow is calculated from classified income and expenses; transfers are excluded.
-- Model accuracy reflects the current dataset and test split. It does not guarantee the same performance on unseen real-world data.
+- Recurring payments are identified from transaction patterns, so a missing transaction does not always mean a payment was missed.
+- Transfers are excluded when calculating income and expenses.
+- Model performance depends on the dataset and may change with different transactions.
 
 ## Author
 
 **Aryan Zunzurwad**
-
-AI-Powered Personal Finance Advisor | Python | Machine Learning | Data Analytics
