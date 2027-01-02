@@ -2,6 +2,9 @@
 import streamlit as st
 import pandas as pd
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.data.load_data import load_transactions
 from src.data.transaction_classifier import classify_transactions
